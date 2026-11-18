@@ -1,4 +1,7 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><title>Varázserdő Kalandjai</title>
+
+
+
+<title>Varázserdő Kalandjai</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@700;800&family=Alegreya+Sans:wght@400;500;700&family=Alegreya:ital@0;1&display=swap">
@@ -61,7 +64,7 @@ h2{font-family:var(--display);font-size:clamp(22px,4.5vw,30px);margin:0;text-ali
 /* Tábla */
 .board{position:relative;width:100%;max-width:820px;aspect-ratio:2272/1888;background:#1d2418 url(kepek/tabla.jpg) center/100% 100% no-repeat;border-radius:14px;box-shadow:0 6px 24px color-mix(in srgb,var(--ink) 25%,transparent)}
 .board .tile{position:absolute;aspect-ratio:auto;border:none;background:transparent!important;padding:0;border-radius:9%;overflow:visible}
-.board .tile::before{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(12,16,10,.68);opacity:1;transition:opacity .5s;pointer-events:none}
+.board .tile::before{content:"";position:absolute;inset:-4px;border-radius:inherit;background:rgba(12,16,10,.68);opacity:1;transition:opacity .5s;pointer-events:none}
 .board .tile.occ::before{opacity:0}
 .board .tile.here{box-shadow:0 0 0 3px var(--gold),0 0 18px 4px color-mix(in srgb,var(--gold) 60%,transparent)}
 .board .tile .num,.board .tile .lab{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -158,6 +161,7 @@ h2{font-family:var(--display);font-size:clamp(22px,4.5vw,30px);margin:0;text-ali
 .vlinks{display:flex;gap:8px;flex-wrap:wrap}
 .vitem a{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-decoration:none;color:var(--moss);border:1px solid var(--moss);border-radius:999px;padding:4px 12px;font-size:14px}
 .vitem a.aud{color:var(--magic);border-color:var(--magic)}
+.vitem a.flip{color:var(--gold);border-color:var(--gold)}
 .vitem a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.deal .card,.story,.tok.cur{animation:none}.card{transition:none}}
 </style>
@@ -389,7 +393,7 @@ document.addEventListener("keydown",function firstK(){SND.wake();document.remove
 
 // ===== Mesemondó-zug: jelszóval nyíló Drive-linkek (nyomdai PDF-ek és hangjátékok) =====
 // A linkek AES-GCM-mel titkosítva vannak; a kulcs a jelszóból készül (PBKDF2), így a forrásban sem olvashatók.
-const VAULT={"s":"Vj8D6iskwhGr61FACDSudw==","i":"4eHCI46TDbKvsHxh","c":"ZJ8MT96juyaavkHnTqhYpAjDqHWjJxRC3id9Go7DSiW5Ez9xDgIBVwbW3LsyKO74DRp5XR8Ho4qAD/EvmwgUdB93VnA/7Xx0rkExR7L03wDZrCLXTa0/esU01XNFypnoA6cJrymanhK1hw4+Hq71BwKs90ZZJDUQZfUVS3muQ4WLUdt1TeQ7rejo119+FDv6oV77QXu7d6pBfkeBCQSyBd4v8XSW8P2uMnOF/BgiFCbd+NzH6PfmodpUS4XEINaIk2uYlkkBGm9UX/+Z7+sS93UpP9WmPq9FCgwyIFMsvfGcnWdFu6Lshp7E14Pr0Uer0XplodmXgJH0+S6kYJ/Zi1kwt1GRFDF41qIX85jGAwLnYDpE5Vh67Xgi0JTSPADWMg4iYVwnbHxU80DkthOXIzGfXTYpw4xKtx9mTZZ9G+LA4LvfwLf/EoTylgrTfoJ6aqyFe21CY78UGCs50s3GK6fAlGJ8WbIVxfOggNsTK9symyS6f5itwjSzjFkfzWTgGaGV3LxBZWwOONHYxJxLuzK+6odQUYQ572VojW9Bzo2C2a9DNwsterzLBun9nowKHcKaJ1i4WYJigBoBJcST/xh65EiSTb6bwY+9Tj0hGYdf7tSinoo3vDfBtzch8/pNiIIDXfz6AAeZiBBQnv4hwyUT8U2FomAD/ou+71TD2G8nRPVDJ9qaH1zSTE9vIa+3mx8DTByAgr3FQSXG+5Edwh1ItarHBsnXt+diwMPsJItBVnsWipoT5TyNTbrH3FtjA8P2xxKxYZEEpgXNnU3ANx6esaH/0BGqUKFwe7egHkeCIgFb0zdl9HIhQNbMkm3NAlBx344k2IZ901y4kpv6Z1WPWGdSYveFZz1I0++4jLMt+QCjNUkDw4Z7ywZ2tQ9hAHXhRsff"};
+const VAULT={"s":"or/L0h/alYV5DP+FFIXAFw==","i":"Vz4sYlB4dkg1dwys","c":"85XV9ZkboE2UoWc0hJ5aX7gwbJgNPDnsXj5WlTGIso2NKk4T1l47tV3btiFrYfOF60W/c4hR6LATZTiIyxnmVtCx3GBRG+mB+6ecW7SKPlv6q6SdLxwnhD/Fv/Yh6AnJcKID75wCja6g/agj5crzWTHpC6IZFCC3+VTUA4QoA4PmHroLr8SmfOTgxQMVPjEu8Qs6kz7uiGlcjItnXamvAdBrMVfwucMApp00osplZo1V6Kd5uoeMd2db+auyMhfD6Ae5ADVhkoioBqMrVNtiTjLVYQk/6iJraFEplIyNW7mE4txTMFwbCTsp68WDJjTqpGbk8b5vnqDe1q7imd2Ioqp6hOgVMftLUU9x97WQPNIubAZLbBiw12z5ttqmzo51HUvdFxnsCPtqPkILwQHVzDUI/Lx4laa70lUyaRO/9UX6DgG2quEXOG3DykP5GgdP67GUcLpJzV25GgrihHJ+LBjiJPxCQh4EG6QXuh1f4nXwAba/6uR76VOcVmqmOfvWbgpbqvhGO9Wjp3Hdz0ucMRkvhFfejMz9z2HIFAvBsfhqxDMb6QvqVqTV6fXZnp1MBfMfS064OPkQ/cFK7q+ANpRxJdhETJSM0VYD2Aansw0qQGYyyJILVn0tr2SYrE+UGTBXmKh+P7LNK+hrV0UldWj2utkOzFYpElP7HZqcf/2yZZmA/a3V9XgFg+lCTcm2krTdZmTLPHzVOvltQs5ryzCTad/2BpIQ2KuSCovG/vVW5O/oaZdd5+IIY88oinYnWJksUlOb60JSDgSwYYC0r76ETSNNhbYJCyozif0RQbrFs2DndT7VI3JPgmL6q+R28BVSS8qIRhatJiul4Ti+qxIwbZtLBGHv7WksnD6fV9pnMw75bh5UzthhnvTTbxL27KLUJLiPursxp8VOOxWYbTyOfHTPNYgVC8KtOFFENiBHchmZfyvCqgvF670jSBcB9gXYH8J+SS4Ac1sL5IQ+pLxZVD8voTrWSQfWVyyDdOQYQgDjRyb5huPz0d3yFQsUqzaxtxzIpIGW0Y3x+GptmzdZmXZcCOLaRf+W6tXIONWMCGGz5uux7ArcOi+/VSlA0UZkMWs7Pspi8UQ9qucLQxNcGX7Ck3flfCV43+/wwYPx9VKHLvA/0ri89UVmMobFO67hlOfcrkppHTgheCB7LZwqVPUcYZgBmChhoVD4hWjeZ/IT2QKkwcaZyi1TXjDpw6q+ufuGNR0IspqsNcpLD1wOp5m3RR8+cyL1g06FHfR95yZEYH/RNOv6jnU0bC7MRPVrRW0sYMPPnPDFInz2mQsZzL2ojJnbya+0/UpnpqqZkfT23xuCJI82dfKxRu3iUqqBn257If+bgU66xtxfW6CfmTxErs6orYDVpaCq0RRTyo3Cn+KqDqZqX+rpVY3XtLkbUHjQieCLON33aZf5K6lN5odcoXC2yv8LPD1F13xjNm0n8hMn4iEO"};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function openVault(pw){
   const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
@@ -404,8 +408,9 @@ document.getElementById("vaultform").addEventListener("submit",async e=>{
   msg.textContent="Nyitom…";
   try{
     const L=await openVault(pw);
-    list.innerHTML=`<p class="vhead">A Varázserdő Hőse – a 7 kötet</p>`+L.map(([t,pdf,mp3])=>`<div class="vitem"><span class="vt">${esc(t)}</span>
-      <span class="vlinks"><a href="https://drive.google.com/file/d/${pdf}/view" target="_blank" rel="noopener">Nyomdai PDF</a>
+    list.innerHTML=`<p class="vhead">A Varázserdő Hőse – a 7 kötet</p>`+L.map(([t,pdf,mp3,flip])=>`<div class="vitem"><span class="vt">${esc(t)}</span>
+      <span class="vlinks"><a class="flip" href="${esc(flip)}" target="_blank" rel="noopener">Lapozható</a>
+      <a href="https://drive.google.com/file/d/${pdf}/view" target="_blank" rel="noopener">Nyomdai PDF</a>
       <a class="aud" href="https://drive.google.com/file/d/${mp3}/view" target="_blank" rel="noopener">Hangjáték</a></span></div>`).join("");
     list.hidden=false;document.getElementById("vaultform").hidden=true;msg.textContent="";
   }catch(err){msg.textContent="Ez nem a jó jelszó.";SND.wrong&&SND.wrong()}
@@ -428,7 +433,7 @@ const dieHTML=n=>`<div class="dice-stage" id="die" role="button" tabindex="0" ar
 // kígyózó ösvény: páros sor balról jobbra, páratlan jobbról balra
 function tileCell(i){const r=Math.floor(i/6),c=i%6;return {row:r+1,col:r%2?6-c:c+1}}
 // a rajzolt tábla mezőinek helye a képen (%-ban: bal/széles, felső/magas)
-const BCOL=[[1.408, 15.053], [17.562, 15.141], [33.803, 15.141], [49.868, 15.229], [66.109, 15.141], [82.306, 15.097]],BROW=[[2.595, 18.167], [22.087, 18.273], [41.525, 18.22], [61.123, 18.061], [80.614, 18.008]];
+const BCOL=[[0.88, 16.241], [18.31, 15.801], [34.947, 14.921], [50.748, 15.361], [67.077, 15.185], [83.099, 15.801]],BROW=[[1.271, 19.756], [22.881, 18.379], [42.32, 18.273], [61.706, 17.85], [80.932, 17.956]];
 
 function render(){
   modal.innerHTML="";
@@ -597,17 +602,17 @@ function rewardHTML(ev){return ev.e?`<span class="magic"><span class="spark" ari
 // Ha a mese módosul, csak ezeket a számokat kell átírni. A vége után HINT_FADE mp alatt halkul el.
 const HINT_COST_GOLD=10, HINT_FADE=3, CHUNK=600;
 const HINTS={
- "rozsa-0":[1,910.85,929.47], "rozsa-1":[7,3066.82,3088.94], "rozsa-2":[1,3442.50,3457.38], "rozsa-3":[1,218.02,229.48],
- "rozsa-4":[1,735.89,750.23], "rozsa-5":[1,1243.63,1266.31], "rozsa-6":[1,1487.04,1503.66], "rozsa-7":[1,3701.63,3706.69],
- "rozsa-8":[1,270.35,284.47], "rozsa-9":[1,25.52,34.52], "rozsa-10":[1,34.33,42.98], "rozsa-11":[1,2025.58,2038.88],
- "rozsa-12":[1,2496.50,2511.16], "rozsa-13":[1,2048.67,2060.45], "rozsa-14":[1,2653.98,2673.72], "rozsa-15":[1,3046.93,3052.81],
- "rozsa-16":[1,132.00,145.86], "rozsa-17":[1,380.81,389.03], "rozsa-18":[1,1155.92,1167.88], "rozsa-19":[1,1181.33,1192.29],
- "rozsa-20":[1,906.10,921.06], "rozsa-21":[1,28.91,37.81], "ko-0":[2,381.50,386.94], "ko-1":[2,873.59,889.35],
- "ko-2":[2,2822.46,2835.24], "ko-3":[2,1229.98,1247.30], "ko-4":[2,652.98,669.32], "ko-5":[2,66.71,77.15],
- "ko-6":[2,604.08,612.48], "ko-7":[2,696.88,707.50], "ko-8":[2,582.30,595.66], "ko-9":[2,2268.88,2284.30],
- "ko-10":[2,3036.21,3044.61], "ko-11":[2,1244.34,1262.16], "ko-12":[2,1840.37,1852.93], "ko-13":[2,2853.54,2869.62],
- "ko-14":[2,2937.57,2950.31], "ko-15":[2,3602.77,3616.45], "ko-16":[2,3684.81,3704.03], "ko-17":[3,67.93,75.17],
- "ko-18":[2,3184.86,3208.38], "ko-19":[2,1210.98,1224.22], "ko-20":[2,1208.00,1217.52], "viz-0":[3,225.05,235.55],
+ "rozsa-0":[1,1005.93,1024.63], "rozsa-1":[7,3066.82,3088.94], "rozsa-2":[1,3544.34,3558.34], "rozsa-3":[1,276.89,288.29],
+ "rozsa-4":[1,829.08,845.36], "rozsa-5":[1,1342.82,1361.32], "rozsa-6":[1,1582.32,1598.72], "rozsa-7":[1,3802.62,3807.66],
+ "rozsa-8":[1,328.47,343.31], "rozsa-9":[1,84.32,89.32], "rozsa-10":[1,93.53,101.97], "rozsa-11":[1,2127.27,2134.01],
+ "rozsa-12":[1,2593.90,2607.98], "rozsa-13":[1,2143.73,2155.53], "rozsa-14":[1,2750.84,2770.58], "rozsa-15":[1,3144.44,3150.26],
+ "rozsa-16":[1,199.83,211.39], "rozsa-17":[1,474.23,482.43], "rozsa-18":[1,1253.30,1264.22], "rozsa-19":[1,1275.34,1286.78],
+ "rozsa-20":[1,1001.23,1016.19], "rozsa-21":[1,89.57,96.95], "ko-0":[2,72.54,81.58], "ko-1":[2,875.01,890.69],
+ "ko-2":[2,2827.59,2840.43], "ko-3":[2,1234.66,1249.18], "ko-4":[2,651.73,670.67], "ko-5":[2,63.73,77.95],
+ "ko-6":[2,605.51,613.85], "ko-7":[2,931.73,946.79], "ko-8":[2,583.72,597.04], "ko-9":[2,2273.49,2288.89],
+ "ko-10":[2,3042.22,3050.60], "ko-11":[2,1246.30,1264.08], "ko-12":[2,1844.03,1857.09], "ko-13":[2,2858.75,2874.83],
+ "ko-14":[2,2943.45,2955.39], "ko-15":[2,3607.08,3620.76], "ko-16":[2,3685.11,3708.31], "ko-17":[3,67.93,75.17],
+ "ko-18":[2,3190.88,3214.38], "ko-19":[2,1212.86,1226.10], "ko-20":[2,1209.94,1219.46], "viz-0":[3,225.05,235.55],
  "viz-1":[3,583.12,598.20], "viz-2":[3,598.00,612.20], "viz-3":[3,1035.42,1050.56], "viz-4":[3,309.41,322.05],
  "viz-5":[3,468.55,480.47], "viz-6":[3,692.45,710.21], "viz-7":[3,717.36,727.20], "viz-8":[3,815.35,822.95],
  "viz-9":[3,819.54,828.78], "viz-10":[3,826.78,836.46], "viz-11":[3,912.11,919.17], "viz-12":[3,1108.51,1118.91],
@@ -618,12 +623,12 @@ const HINTS={
  "retlak-8":[4,1995.93,2010.41], "retlak-9":[4,2041.93,2054.01], "retlak-10":[4,1727.65,1735.97], "retlak-11":[4,2246.73,2254.39],
  "retlak-12":[4,4925.32,4943.76], "retlak-13":[4,3930.11,3937.85], "retlak-14":[4,4105.26,4113.72], "retlak-15":[4,4680.97,4687.53],
  "retlak-16":[4,4481.30,4492.02], "retlak-17":[4,4506.51,4524.45], "retlak-18":[4,4783.26,4806.26], "retlak-19":[4,4925.32,4943.76],
- "retlak-20":[4,4987.78,4994.60], "retlak-21":[4,5267.34,5281.50], "retlak-22":[4,3531.32,3542.42], "sivatag-0":[5,3639.09,3657.31],
- "sivatag-1":[5,2830.31,2850.03], "sivatag-2":[5,3793.20,3805.00], "sivatag-3":[5,2008.01,2027.15], "sivatag-4":[5,646.86,658.96],
- "sivatag-5":[5,721.72,727.74], "sivatag-6":[5,730.40,739.32], "sivatag-7":[5,649.67,661.51], "sivatag-8":[5,1260.31,1283.69],
- "sivatag-9":[5,1369.93,1387.67], "sivatag-10":[5,1607.16,1617.44], "sivatag-11":[5,2785.31,2793.61], "sivatag-12":[5,2699.60,2722.80],
- "sivatag-13":[5,2883.47,2905.01], "sivatag-14":[5,3260.66,3272.48], "sivatag-15":[5,3258.07,3265.97], "sivatag-16":[5,3364.61,3374.17],
- "sivatag-17":[5,3912.53,3925.51], "sivatag-18":[5,3963.32,3970.06], "sivatag-19":[5,1869.34,1889.54], "sivatag-20":[5,4215.41,4231.73],
+ "retlak-20":[4,4987.78,4994.60], "retlak-21":[4,5267.34,5281.50], "retlak-22":[4,3531.32,3542.42], "sivatag-0":[5,3641.85,3664.69],
+ "sivatag-1":[5,2835.34,2855.18], "sivatag-2":[5,3793.78,3812.14], "sivatag-3":[5,2011.04,2030.08], "sivatag-4":[5,647.38,660.20],
+ "sivatag-5":[5,724.25,730.27], "sivatag-6":[5,731.61,741.85], "sivatag-7":[5,650.80,662.72], "sivatag-8":[5,1274.50,1297.88],
+ "sivatag-9":[5,1384.12,1391.08], "sivatag-10":[5,1606.64,1621.04], "sivatag-11":[5,2792.25,2798.79], "sivatag-12":[5,2700.60,2724.04],
+ "sivatag-13":[5,2898.26,2910.10], "sivatag-14":[5,3268.02,3278.34], "sivatag-15":[5,3265.45,3271.79], "sivatag-16":[5,3371.97,3381.53],
+ "sivatag-17":[5,3922.13,3934.97], "sivatag-18":[5,3970.44,3977.20], "sivatag-19":[5,1873.78,1890.14], "sivatag-20":[5,4222.83,4238.33],
  "kert-0":[6,2959.57,2967.69], "kert-1":[6,3234.95,3239.95], "kert-2":[6,4689.58,4701.70], "kert-3":[6,1033.64,1050.92],
  "kert-4":[6,249.91,257.61], "kert-5":[6,538.19,547.81], "kert-6":[6,345.59,362.23], "kert-7":[6,585.11,591.67],
  "kert-8":[6,1148.22,1169.58], "kert-9":[6,1437.99,1453.99], "kert-10":[6,1390.74,1410.12], "kert-11":[6,2016.87,2025.41],
@@ -759,4 +764,8 @@ function start(d){if(d&&d.step)S=d;if(S.phase==="moving")S.phase="roll";render()
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 </script>
-</body></html>
+
+
+
+
+
