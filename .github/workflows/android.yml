@@ -21,6 +21,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check release password (tag builds)
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          APK_PASSWORD: ${{ secrets.APK_PASSWORD }}
+        run: |
+          test -n "$APK_PASSWORD" || { echo "::error::Hiányzik az APK_PASSWORD titok (Settings > Secrets and variables > Actions)"; exit 1; }
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -41,8 +48,19 @@ jobs:
           path: ohma-varazserdo.apk
           compression-level: 0
 
-      - name: Attach APK to the release (tag builds)
+      - name: Encrypt APK with password (tag builds)
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          APK_PASSWORD: ${{ secrets.APK_PASSWORD }}
+        run: |
+          sudo apt-get install -y p7zip-full >/dev/null
+          7z a -tzip -mem=AES256 -p"$APK_PASSWORD" ohma-varazserdo-vedett.zip ohma-varazserdo.apk >/dev/null
+
+      - name: Publish password-protected APK (tag builds)
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: ohma-varazserdo.apk
+          files: ohma-varazserdo-vedett.zip
+          body: |
+            Varázserdő Kalandjai – Android app.
+            A letöltött zip jelszóval védett. Kicsomagolás: ZArchiver vagy 7-Zip (AES-256 zip), majd az `ohma-varazserdo.apk` telepíthető (ismeretlen forrás engedélyezése kell).
