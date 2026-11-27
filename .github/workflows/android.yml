@@ -2,6 +2,7 @@ name: Android APK
 
 on:
   push:
+    branches: ["**"]
     paths:
       - "android/**"
       - "index.html"
