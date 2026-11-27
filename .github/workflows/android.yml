@@ -1,0 +1,47 @@
+name: Android APK
+
+on:
+  push:
+    paths:
+      - "android/**"
+      - "index.html"
+      - "kepek/**"
+      - "hang/**"
+      - ".github/workflows/android.yml"
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build APK
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Name the APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk ohma-varazserdo.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ohma-varazserdo-apk
+          path: ohma-varazserdo.apk
+          compression-level: 0
+
+      - name: Attach APK to the release (tag builds)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ohma-varazserdo.apk
