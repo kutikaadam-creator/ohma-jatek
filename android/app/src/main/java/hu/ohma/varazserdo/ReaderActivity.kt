@@ -51,6 +51,8 @@ class ReaderActivity : Activity() {
     private lateinit var playBtn: Button
     private lateinit var speedBtn: Button
     private lateinit var errorView: TextView
+    private lateinit var zoom: ZoomLayout
+    private lateinit var zoomReset: TextView
 
     private var future: ListenableFuture<MediaController>? = null
     private var player: MediaController? = null
@@ -86,7 +88,7 @@ class ReaderActivity : Activity() {
             settings.mediaPlaybackRequiresUserGesture = false
             settings.useWideViewPort = true
             settings.loadWithOverviewMode = true
-            settings.builtInZoomControls = true
+            settings.builtInZoomControls = false
             settings.displayZoomControls = false
             settings.mixedContentMode = android.webkit.WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
             webChromeClient = WebChromeClient()
@@ -107,7 +109,10 @@ class ReaderActivity : Activity() {
                 }
             }
         }
-        root.addView(web, FrameLayout.LayoutParams(-1, -1))
+        // a könyv egy nagyítható, pásztázható keretben van
+        zoom = ZoomLayout(this)
+        zoom.addView(web, FrameLayout.LayoutParams(-1, -1))
+        root.addView(zoom, FrameLayout.LayoutParams(-1, -1))
 
         errorView = TextView(this).apply {
             text = "Nincs internetkapcsolat, ezért a lapozható könyv most nem tölthető be.\n\nA hangoskönyv ettől még offline is szól – nyisd meg lent a 🎧 gombbal."
@@ -126,6 +131,20 @@ class ReaderActivity : Activity() {
         root.addView(panel, lpPanel)
         val lpHandle = FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.END)
         root.addView(handle, lpHandle)
+        zoomReset = TextView(this).apply {
+            text = "⤢ 100%"
+            textSize = 15f
+            setTextColor(Color.WHITE)
+            gravity = Gravity.CENTER
+            setPadding(dp(14), dp(8), dp(14), dp(8))
+            background = roundBg(Color.parseColor("#CC3f6b35"), 20)
+            visibility = View.GONE
+            contentDescription = "Nagyítás vissza"
+            setOnClickListener { zoom.reset() }
+        }
+        val lpZoom = FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.START)
+        root.addView(zoomReset, lpZoom)
+        zoom.onZoomChanged = { sc -> zoomReset.visibility = if (sc > 1.01f) View.VISIBLE else View.GONE }
 
         // a kijelző szélén (kamera-kivágás, sávok) ne takarjon ki semmit a vezérlő
         ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
@@ -134,6 +153,8 @@ class ReaderActivity : Activity() {
             panel.layoutParams = lpPanel
             lpHandle.setMargins(0, 0, b.right + 16, b.bottom + 16)
             handle.layoutParams = lpHandle
+            lpZoom.setMargins(b.left + dp(12), b.top + dp(12), 0, 0)
+            zoomReset.layoutParams = lpZoom
             WindowInsetsCompat.CONSUMED
         }
         setContentView(root)
